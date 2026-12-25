@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09111f">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Activity dashboard — Web Creations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/analytics.css">
+</head>
+<body>
+  <header class="dashboard-header">
+    <a class="dashboard-brand" href="/"><img src="assets/images/web-creations-logo.png" alt="Web Creations"></a>
+    <span class="privacy-label"><span></span> Anonymous activity</span>
+  </header>
+  <main class="dashboard">
+    <div class="dashboard-heading">
+      <div><p class="eyebrow">Private dashboard</p><h1>Website activity</h1><p class="dashboard-intro">Anonymous totals from the last 30 days. No visitor identities or review content are collected.</p></div>
+      <button id="refresh" type="button">Refresh data <span aria-hidden="true">↻</span></button>
+    </div>
+    <p id="dashboard-status" class="dashboard-status" role="status" aria-live="polite">Loading activity…</p>
+    <section class="metric-grid" aria-label="Activity summary">
+      <article class="metric-card"><span>Page views</span><strong id="page-views">—</strong><small>Page loads</small></article>
+      <article class="metric-card"><span>Button clicks</span><strong id="button-clicks">—</strong><small>Navigation, contact, and calls to action</small></article>
+      <article class="metric-card"><span>Review submissions</span><strong id="review-submissions">—</strong><small>Submission counts only; no review text</small></article>
+    </section>
+    <section class="activity-section">
+      <div class="section-heading"><div><p class="eyebrow">Recent totals</p><h2>Daily activity</h2></div><span>Last 30 days</span></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Date (UTC)</th><th scope="col">Page views</th><th scope="col">Clicks</th><th scope="col">Review submits</th></tr></thead><tbody id="daily-rows"></tbody></table></div>
+      <p id="empty-state" class="empty-state" hidden>No activity recorded yet. Visit the website through <code>http://localhost:3000</code> to create the first page-view count.</p>
+    </section>
+    <p class="data-note">This dashboard stores aggregate event counts only. It does not store IP addresses, cookies, names, email addresses, or individual browsing histories.</p>
+  </main>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
